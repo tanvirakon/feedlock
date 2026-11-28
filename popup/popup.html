@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>FeedLock</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="../icons/icon48.png" alt="" width="20" height="20" />
+    <h1>FeedLock</h1>
+  </header>
+
+  <section class="card">
+    <div class="row">
+      <span class="label">Home feed</span>
+      <span id="feedState" class="pill">Hidden</span>
+    </div>
+    <div id="countdown" class="countdown" hidden>--:--</div>
+    <div class="row small">
+      <span>Shows left today</span>
+      <strong id="usesLeft">-</strong>
+    </div>
+    <div class="row small" id="cooldownRow" hidden>
+      <span>Next show in</span>
+      <strong id="cooldown">-</strong>
+    </div>
+    <button id="showBtn" class="primary">Show feed</button>
+    <button id="hideBtn" class="secondary" hidden>Hide now</button>
+    <p id="reason" class="reason"></p>
+  </section>
+
+  <section class="always">
+    <h2>Always hidden</h2>
+    <ul>
+      <li>Sidebar recommendations</li>
+      <li>End screen feed &amp; cards</li>
+      <li>Shorts</li>
+      <li>Merch, tickets, offers</li>
+      <li>Inapt search results</li>
+      <li>More from YouTube</li>
+    </ul>
+  </section>
+
+  <script src="../src/config.js"></script>
+  <script src="../src/rules.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
