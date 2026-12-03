@@ -39,6 +39,11 @@ ytd-watch-flexy ytd-watch-next-secondary-results-renderer {
   display: none !important;
 }
 
+/* Overlays flagged by src/endscreen.js (links to other videos inside the player) */
+[data-feedlock-hidden] {
+  display: none !important;
+}
+
 /* ---- Shorts ---- */
 ytd-reel-shelf-renderer,
 ytd-rich-shelf-renderer[is-shorts],
