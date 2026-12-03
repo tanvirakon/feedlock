@@ -28,7 +28,14 @@ ytd-watch-flexy ytd-watch-next-secondary-results-renderer {
 .html5-endscreen,
 .ytp-endscreen-content,
 .videowall-endscreen,
-.ytp-ce-element {
+.ytp-videowall-still,
+.ytp-ce-element,
+/* Newer player: post-video grid of recommendation cards */
+.ytp-fullscreen-grid,
+.ytp-modern-videowall-still,
+.ytp-player-content [class*="videowall"],
+[class*="ytp-fullscreen-grid"],
+[class*="ytp-endscreen"] {
   display: none !important;
 }
 
