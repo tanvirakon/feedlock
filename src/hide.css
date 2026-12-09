@@ -33,10 +33,24 @@ ytd-watch-flexy ytd-watch-next-secondary-results-renderer {
 /* Newer player: post-video grid of recommendation cards */
 .ytp-fullscreen-grid,
 .ytp-modern-videowall-still,
-.ytp-player-content [class*="videowall"],
-[class*="ytp-fullscreen-grid"],
-[class*="ytp-endscreen"] {
+/* Substring matches must never hit the player itself: in fullscreen YouTube puts classes
+   like "ytp-fullscreen-grid-peeking" on .html5-video-player, which would hide the video. */
+.ytp-player-content [class*="videowall"]:not(:has(video)),
+[class*="ytp-fullscreen-grid"]:not(.html5-video-player):not(:has(video)),
+[class*="ytp-endscreen"]:not(.html5-video-player):not(:has(video)) {
   display: none !important;
+}
+
+/* When the (hidden) fullscreen grid opens, YouTube blurs and dims the video behind it.
+   With the grid gone that just looks broken, so keep the video and its wrappers sharp. */
+.html5-video-player,
+.html5-video-player :has(video),
+.html5-video-player video {
+  filter: none !important;
+}
+.html5-video-player .html5-video-container,
+.html5-video-player video {
+  opacity: 1 !important;
 }
 
 /* Overlays flagged by src/endscreen.js (links to other videos inside the player) */
